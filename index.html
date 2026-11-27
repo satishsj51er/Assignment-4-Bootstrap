@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 3 - Login and Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= LOGIN SECTION ================= -->
+  <section id="loginSection" class="card">
+    <h2>Login</h2>
+    <p class="hint">Demo credentials: <b>admin</b> / <b>Admin@123</b></p>
+
+    <form id="loginForm" novalidate>
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter username" autocomplete="off">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+
+      <label class="inline"><input type="checkbox" id="showPwd"> Show password</label>
+
+      <p id="loginMsg" class="msg" role="alert"></p>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- ================= REGISTRATION SECTION (hidden until login succeeds) ================= -->
+  <section id="registerSection" class="card wide hidden">
+    <div class="top-row">
+      <h2>Registration Form</h2>
+      <button type="button" id="logoutBtn" class="link-btn">Logout</button>
+    </div>
+
+    <form id="regForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g. Satish Jadhav">
+          <span class="err" id="fullNameErr"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="text" id="email" placeholder="e.g. name@example.com">
+          <span class="err" id="emailErr"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">Mobile Number</label>
+          <input type="text" id="phone" maxlength="10" placeholder="10 digit number">
+          <span class="err" id="phoneErr"></span>
+        </div>
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob">
+          <span class="err" id="dobErr"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Min 8 chars, upper, lower, digit, symbol">
+          <span class="err" id="regPasswordErr"></span>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Re-enter password">
+          <span class="err" id="confirmPasswordErr"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Gender</label>
+        <div class="options">
+          <label class="inline"><input type="radio" name="gender" value="Male"> Male</label>
+          <label class="inline"><input type="radio" name="gender" value="Female"> Female</label>
+          <label class="inline"><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="err" id="genderErr"></span>
+      </div>
+
+      <div class="field">
+        <label for="city">City</label>
+        <select id="city">
+          <option value="">-- Select city --</option>
+          <option>Chandwad</option>
+          <option>Nashik</option>
+          <option>Pune</option>
+          <option>Mumbai</option>
+        </select>
+        <span class="err" id="cityErr"></span>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+        <span class="err" id="addressErr"></span>
+      </div>
+
+      <div class="field">
+        <label class="inline"><input type="checkbox" id="terms"> I agree to the terms and conditions</label>
+        <span class="err" id="termsErr"></span>
+      </div>
+
+      <button type="submit">Register</button>
+      <button type="reset" class="secondary" id="resetBtn">Reset</button>
+    </form>
+  </section>
+
+  <!-- ================= SUCCESS SECTION ================= -->
+  <section id="successSection" class="card hidden">
+    <h2 class="ok">Registration Successful</h2>
+    <table id="summary"></table>
+    <button type="button" id="backBtn">Register Another</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

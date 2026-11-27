@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card {
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.card.wide { max-width: 720px; }
+.hidden { display: none; }
+
+h2 { margin: 0 0 8px; color: #1d4ed8; }
+.ok { color: #15803d; }
+.hint { font-size: 14px; color: #4b5563; margin-top: 0; }
+
+label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
+label.inline { display: inline-block; font-weight: normal; margin-right: 14px; }
+
+input[type=text], input[type=password], input[type=date], select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  font-size: 15px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #1d4ed8; }
+
+/* validation states */
+.invalid { border-color: #dc2626 !important; background: #fef2f2; }
+.valid   { border-color: #16a34a !important; }
+.err { display: block; color: #dc2626; font-size: 13px; min-height: 16px; margin-top: 3px; }
+.msg { min-height: 20px; color: #dc2626; font-weight: bold; font-size: 14px; }
+.msg.success { color: #15803d; }
+
+button {
+  margin-top: 14px;
+  padding: 10px 24px;
+  background: #1d4ed8;
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #1e40af; }
+button.secondary { background: #6b7280; margin-left: 8px; }
+.link-btn { background: none; color: #dc2626; margin: 0; padding: 4px; text-decoration: underline; }
+.link-btn:hover { background: none; color: #991b1b; }
+
+.top-row { display: flex; justify-content: space-between; align-items: center; }
+.row { display: flex; gap: 16px; }
+.field { flex: 1; margin-top: 4px; }
+.options { margin-top: 6px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+td { border: 1px solid #d1d5db; padding: 8px; }
+td:first-child { font-weight: bold; background: #f3f4f6; width: 40%; }
+
+/* shake animation for wrong login */
+.shake { animation: shake .35s; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+@media (max-width: 600px) {
+  .row { flex-direction: column; gap: 0; }
+  .card { padding: 20px; }
+}
